@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر ستايل بلس | أحذية، كروكسات وكابات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .scroll-smooth-rtl {
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+        }
+        .snap-item {
+            scroll-snap-align: start;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-shoe-prints text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold bg-gradient-to-l from-slate-900 to-brand-700 bg-clip-text text-transparent">
+                            خطوة وستايل
+                        </h1>
+                        <p class="text-[11px] text-slate-500 hidden sm:block">تشكيلة الأحذية والكروكسات والكابات</p>
+                    </div>
+                </div>
+
+                <div class="flex-1 max-w-md mx-2">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="ابحث عن حذاء، كروكس، كاب..." 
+                            class="w-full bg-slate-100 border border-slate-200 text-slate-800 text-sm rounded-full py-2.5 pr-10 pl-4 focus:outline-none focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    </div>
+                </div>
+
+                <button type="button" onclick="toggleCart()" class="relative p-2.5 sm:px-4 sm:py-2.5 bg-slate-900 hover:bg-brand-600 text-white rounded-full flex items-center gap-2 transition-colors shadow-sm shrink-0">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span class="hidden sm:inline text-sm font-bold">السلة</span>
+                    <span id="cartBadge" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+
+            <nav class="flex items-center gap-2 py-2.5 overflow-x-auto no-scrollbar border-t border-slate-100">
+                <button type="button" onclick="filterCategory('all', this)" class="cat-tab active px-4 py-1.5 rounded-full text-sm font-bold bg-brand-600 text-white transition-all whitespace-nowrap">
+                    الكل
+                </button>
+                <button type="button" onclick="filterCategory('shoes', this)" class="cat-tab px-4 py-1.5 rounded-full text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all whitespace-nowrap">
+                    👟 الأحذية الرياضية والكاجوال
+                </button>
+                <button type="button" onclick="filterCategory('crocs', this)" class="cat-tab px-4 py-1.5 rounded-full text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all whitespace-nowrap">
+                    🩴 الكروكسات المريحة
+                </button>
+                <button type="button" onclick="filterCategory('caps', this)" class="cat-tab px-4 py-1.5 rounded-full text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all whitespace-nowrap">
+                    🧢 الكابات والقبعات
+                </button>
+                <button type="button" onclick="filterCategory('accessories', this)" class="cat-tab px-4 py-1.5 rounded-full text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all whitespace-nowrap">
+                    🎒 إكسسوارات وشنط
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-l from-slate-900 via-slate-800 to-brand-900 text-white p-6 sm:p-10 shadow-lg">
+            <div class="relative z-10 max-w-2xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold mb-3">
+                    تشكيلة الموسم الجديد 2026 ✨
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight mb-3">
+                    تصفح أحدث الأحذية، الكروكسات، والكابات بكل سهولة
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+                    اسحب يميناً ويساراً في كل قسم لاستعراض المنتجات بالصور الكاملة، واختر اللون والمقاس المناسب لك بضغطة زر.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#section-shoes" class="px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-sm transition shadow-md">
+                        تصفح الأحذية
+                    </a>
+                    <a href="#section-crocs" class="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-sm backdrop-blur-sm transition">
+                        قسم الكروكسات
+                    </a>
+                </div>
+            </div>
+            <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-brand-500/20 blur-2xl pointer-events-none"></div>
+            <div class="absolute left-24 top-4 w-40 h-40 rounded-full bg-indigo-500/20 blur-xl pointer-events-none"></div>
+        </div>
+    </section>
+
+    <main id="catalogContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12"></main>
+
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl transform transition-all">
+            <div class="relative h-64 sm:h-72 bg-slate-100">
+                <img id="modalImg" src="" alt="صورة المنتج" class="w-full h-full object-cover">
+                <button type="button" onclick="closeModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/90 text-slate-800 hover:bg-red-500 hover:text-white flex items-center justify-center shadow transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="modalBadge" class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold shadow">
+                    جديد
+                </span>
+            </div>
+            <div class="p-6">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                    <h3 id="modalTitle" class="text-xl font-extrabold text-slate-900"></h3>
+                    <span id="modalPrice" class="text-xl font-extrabold text-brand-600 shrink-0"></span>
+                </div>
+                <p id="modalDesc" class="text-slate-600 text-sm mb-4 leading-relaxed"></p>
+                
+                <div class="mb-5">
+                    <label class="block text-xs font-bold text-slate-700 mb-2">اختر المقاس:</label>
+                    <div id="modalSizes" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <button type="button" id="modalAddBtn" class="w-full py-3.5 bg-slate-900 hover:bg-brand-600 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition shadow-md">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>إضافة إلى السلة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity"></div>
+        
+        <div class="absolute top-0 left-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-brand-600 text-xl"></i>
+                    <h3 class="text-lg font-extrabold text-slate-900">سلة المشتريات</h3>
+                </div>
+                <button type="button" onclick="toggleCart()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+            <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+                <div class="flex justify-between text-sm text-slate-600">
+                    <span>عدد المنتجات:</span>
+                    <span id="cartTotalCount" class="font-bold text-slate-900">0</span>
+                </div>
+                <div class="flex justify-between text-lg font-extrabold text-slate-900">
+                    <span>الإجمالي:</span>
+                    <span id="cartTotalPrice" class="text-brand-600">0 ر.س</span>
+                </div>
+                <button type="button" onclick="checkoutOrder()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>إتمام الطلب الآن</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toastMsg" class="text-sm font-bold">تمت الإضافة للسلة!</span>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-bold text-slate-700 mb-1">متجر خطوة وستايل للأحذية والكروكسات والكابات</p>
+            <p>تصميم متجاوب يدعم التمرير الأفقي من اليمين لليسار بكل سلاسة</p>
+        </div>
+    </footer>
+
+    <script>
+        const categoriesData = [
+            {
+                id: 'shoes',
+                title: 'الأحذية الرياضية والكاجوال',
+                subtitle: 'تشكيلة واسعة من الأحذية المريحة والعصرية لكل يوم',
+                icon: 'fa-shoe-prints',
+                accentColor: 'text-brand-600',
+                products: [
+                    {
+                        id: 's1',
+                        name: 'حذاء رياضي أبيض كلاسيك',
+                        price: 249,
+                        badge: 'الأكثر مبيعاً',
+                        image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#ffffff', '#1e293b', '#e2e8f0'],
+                        sizes: ['40', '41', '42', '43', '44'],
+                        desc: 'حذاء رياضي خفيف الوزن بنعل مرن ومبطن لراحة القدمين طوال اليوم.'
+                    },
+                    {
+                        id: 's2',
+                        name: 'سنيكرز نايك إير أحمر وأبيض',
+                        price: 389,
+                        badge: 'جديد',
+                        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#dc2626', '#ffffff', '#000000'],
+                        sizes: ['41', '42', '43', '44'],
+                        desc: 'تصميم رياضي جريء بوسادة هوائية لامتصاص الصدمات أثناء الجري والمشي.'
+                    },
+                    {
+                        id: 's3',
+                        name: 'حذاء جري شبكي أزرق سماوي',
+                        price: 215,
+                        badge: 'خصم 20%',
+                        image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#0284c7', '#10b981', '#0f172a'],
+                        sizes: ['39', '40', '41', '42', '43'],
+                        desc: 'قماش شبكي يسمح بتهوية القدمين مع نعل خارجي مقاوم للانزلاق.'
+                    },
+                    {
+                        id: 's4',
+                        name: 'حذاء كاجوال بيج شمواه',
+                        price: 279,
+                        badge: 'مميز',
+                        image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#d6c7b2', '#78350f', '#1e293b'],
+                        sizes: ['40', '41', '42', '43'],
+                        desc: 'إطلالة أنيقة تناسب الخروجات اليومية والملابس الكاجوال.'
+                    },
+                    {
+                        id: 's5',
+                        name: 'سنيكرز رياضي أسود فاحم',
+                        price: 260,
+                        badge: 'مريح جداً',
+                        image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#0f172a', '#475569'],
+                        sizes: ['40', '41', '42', '43', '44', '45'],
+                        desc: 'تصميم أسود بالكامل سهل التنظيف وعملي للاستخدام اليومي المكثف.'
+                    },
+                    {
+                        id: 's6',
+                        name: 'حذاء هاي توب عصري ملون',
+                        price: 320,
+                        badge: 'إصدار محدود',
+                        image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#f43f5e', '#3b82f6', '#facc15'],
+                        sizes: ['39', '40', '41', '42'],
+                        desc: 'أسلوب شبابي عصري بألوان متناسقة تلفت الأنظار.'
+                    }
+                ]
+            },
+            {
+                id: 'crocs',
+                title: 'الكروكسات والصنادل المريحة',
+                subtitle: 'خفة ومرونة فائقة للاستخدام اليومي والبحر والمنزل',
+                icon: 'fa-socks',
+                accentColor: 'text-emerald-600',
+                products: [
+                    {
+                        id: 'c1',
+                        name: 'كروكس كلاسيك أبيض ناصع',
+                        price: 145,
+                        badge: 'الأكثر طلباً',
+                        image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#ffffff', '#0f172a', '#38bdf8'],
+                        sizes: ['38', '39', '40', '41', '42', '43', '44'],
+                        desc: 'كروكس أصلي خفيف الوزن ومقاوم للماء مع فتحات تهوية وحزام خلفي ثابت.'
+                    },
+                    {
+                        id: 'c2',
+                        name: 'كروكس رياضي أخضر نعناعي',
+                        price: 159,
+                        badge: 'لون الموسم',
+                        image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#34d399', '#fbbf24', '#f87171'],
+                        sizes: ['37', '38', '39', '40', '41', '42'],
+                        desc: 'نعل داخلي ناعم بتقنية التدليك لراحة فائقة أثناء المشي الطويل.'
+                    },
+                    {
+                        id: 'c3',
+                        name: 'كروكس كلوغ أسود مطفي',
+                        price: 149,
+                        badge: 'عملي',
+                        image: 'https://images.unsplash.com/photo-1562183241-b937e95585b6?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#1e293b', '#334155'],
+                        sizes: ['40', '41', '42', '43', '44', '45'],
+                        desc: 'سهل الارتداء والتنظيف، مثالي للرحلات والسفر والاستخدام اليومي.'
+                    },
+                    {
+                        id: 'c4',
+                        name: 'سلايدر كروكس مبطن بيج',
+                        price: 129,
+                        badge: 'جديد',
+                        image: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#e7e5e4', '#0f172a', '#0284c7'],
+                        sizes: ['39', '40', '41', '42', '43'],
+                        desc: 'شبشب سلايدر فوم فائق النعومة يمتص الضغط عن باطن القدم.'
+                    },
+                    {
+                        id: 'c5',
+                        name: 'كروكس أطفال وشبابي أصفر',
+                        price: 119,
+                        badge: 'عرض خاص',
+                        image: 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#facc15', '#fb923c', '#3b82f6'],
+                        sizes: ['36', '37', '38', '39', '40'],
+                        desc: 'لون مشرق ومبهج مع إمكانية إضافة شارات الزينة (Jibbitz) عليه.'
+                    }
+                ]
+            },
+            {
+                id: 'caps',
+                title: 'الكابات والقبعات العصرية',
+                subtitle: 'أكمل إطلالتك بأجمل الكابات الرياضية والكلاسيكية',
+                icon: 'fa-hat-cowboy',
+                accentColor: 'text-amber-600',
+                products: [
+                    {
+                        id: 'h1',
+                        name: 'كاب بيسبول أسود كلاسيك',
+                        price: 79,
+                        badge: 'الأكثر مبيعاً',
+                        image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#0f172a', '#ffffff', '#1e3a8a'],
+                        sizes: ['مقاس موحد قابل للتعديل'],
+                        desc: 'قطن 100% عالي الجودة مع حزام خلفي معدني لضبط المقاس بدقة.'
+                    },
+                    {
+                        id: 'h2',
+                        name: 'كاب رياضي أبيض مطرز',
+                        price: 85,
+                        badge: 'جديد',
+                        image: 'https://images.unsplash.com/photo-1534215754734-18e55d13e346?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#ffffff', '#cbd5e1', '#0f172a'],
+                        sizes: ['مقاس موحد قابل للتعديل'],
+                        desc: 'تصميم أنيق يحمي من أشعة الشمس ويوفر تهوية ممتازة للرأس.'
+                    },
+                    {
+                        id: 'h3',
+                        name: 'قبعة دلو (Bucket Hat) بيج',
+                        price: 95,
+                        badge: 'ترند',
+                        image: 'https://images.unsplash.com/photo-1575428652377-a2d80e2277fc?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#d6c7b2', '#0f172a', '#3f6212'],
+                        sizes: ['S/M', 'L/XL'],
+                        desc: 'قبعة دلو عصرية مثالية للشاطئ والرحلات الصيفية والإطلالات الشبابية.'
+                    },
+                    {
+                        id: 'h4',
+                        name: 'كاب تروكر شبكي كحلي',
+                        price: 75,
+                        badge: 'خصم',
+                        image: 'https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#1e3a8a', '#dc2626', '#0f172a'],
+                        sizes: ['مقاس موحد قابل للتعديل'],
+                        desc: 'جزء خلفي شبكي لتهوية مثالية في الأجواء الحارة.'
+                    },
+                    {
+                        id: 'h5',
+                        name: 'كاب رياضي أحمر جريء',
+                        price: 89,
+                        badge: 'مميز',
+                        image: 'https://images.unsplash.com/photo-1556306535-0f09a537f0a3?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#dc2626', '#0f172a'],
+                        sizes: ['مقاس موحد قابل للتعديل'],
+                        desc: 'لون ثابت لا يبهت مع الغسيل وخياطة متينة تدوم طويلاً.'
+                    }
+                ]
+            },
+            {
+                id: 'accessories',
+                title: 'إكسسوارات، شنط وجوارب',
+                subtitle: 'كل ما تحتاجه للعناية بأحذيتك وإكمال أناقتك',
+                icon: 'fa-bag-shopping',
+                accentColor: 'text-indigo-600',
+                products: [
+                    {
+                        id: 'a1',
+                        name: 'حقيبة ظهر رياضية عصرية',
+                        price: 165,
+                        badge: 'عملي',
+                        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#0f172a', '#475569', '#0284c7'],
+                        sizes: ['25 لتر'],
+                        desc: 'مقاومة للماء مع جيوب متعددة لحمل اللابتوب والأغراض الرياضية.'
+                    },
+                    {
+                        id: 'a2',
+                        name: 'طقم جوارب رياضية قطنية (3 أزواج)',
+                        price: 45,
+                        badge: 'توفير',
+                        image: 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#ffffff', '#0f172a', '#94a3b8'],
+                        sizes: ['39-44'],
+                        desc: 'قطن ناعم يمتص الرطوبة ويمنع الانزلاق داخل الحذاء.'
+                    },
+                    {
+                        id: 'a3',
+                        name: 'حقيبة كروس صغيرة للكتف',
+                        price: 99,
+                        badge: 'جديد',
+                        image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#0f172a', '#78350f'],
+                        sizes: ['قياسي'],
+                        desc: 'مثالية لحمل الجوال والمحفظة والمفاتيح أثناء التنقل.'
+                    },
+                    {
+                        id: 'a4',
+                        name: 'نظارة شمسية رياضية كلاسيك',
+                        price: 135,
+                        badge: 'حماية UV',
+                        image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80',
+                        colors: ['#0f172a', '#78350f'],
+                        sizes: ['مقاس موحد'],
+                        desc: 'عدسات مستقطبة تحمي العين من الأشعة فوق البنفسجية.'
+                    }
+                ]
+            }
+        ];
+
+        let cart = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        function renderCatalog() {
+            const container = document.getElementById('catalogContainer');
+            container.innerHTML = '';
+
+            let hasAnyResults = false;
+
+            categoriesData.forEach(category => {
+                if (activeCategory !== 'all' && activeCategory !== category.id) {
+                    return;
+                }
+
+                const filteredProducts = category.products.filter(prod => 
+                    prod.name.includes(searchQuery) || 
+                    category.title.includes(searchQuery) ||
+                    prod.desc.includes(searchQuery)
+                );
+
+                if (filteredProducts.length === 0) return;
+                hasAnyResults = true;
+
+                const sectionEl = document.createElement('section');
+                sectionEl.id = `section-${category.id}`;
+                sectionEl.className = 'space-y-4';
+
+                sectionEl.innerHTML = `
+                    <div class="flex items-end justify-between gap-4 border-b border-slate-200 pb-3">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-white shadow-sm border border-slate-200 flex items-center justify-center ${category.accentColor}">
+                                    <i class="fa-solid ${category.icon} text-lg"></i>
+                                </span>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${category.title}</h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">${category.subtitle}</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="hidden md:inline text-xs text-slate-400 ml-2">اسحب لليسار للمزيد</span>
+                            <button type="button" onclick="scrollRow('row-${category.id}', 320)" title="تمرير لليمين"
+                                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-slate-200 hover:bg-brand-600 hover:text-white hover:border-brand-600 text-slate-700 flex items-center justify-center shadow-sm transition">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                            <button type="button" onclick="scrollRow('row-${category.id}', -320)" title="تمرير لليسار"
+                                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-slate-200 hover:bg-brand-600 hover:text-white hover:border-brand-600 text-slate-700 flex items-center justify-center shadow-sm transition">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="row-${category.id}" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth-rtl py-2 px-1">
+                        ${filteredProducts.map(product => createProductCardHTML(product)).join('')}
+                    </div>
+                `;
+
+                container.appendChild(sectionEl);
+            });
+
+            if (!hasAnyResults) {
+                container.innerHTML = `
+                    <div class="text-center py-16 bg-white rounded-3xl border border-slate-200">
+                        <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-3"></i>
+                        <h3 class="text-lg font-bold text-slate-800">لم نجد منتجات مطابقة لـ "${searchQuery}"</h3>
+                        <p class="text-sm text-slate-500 mt-1 mb-4">جرب البحث بكلمة أخرى مثل: كروكس، حذاء، كاب</p>
+                        <button type="button" onclick="resetFilters()" class="px-5 py-2 bg-brand-600 text-white rounded-xl text-sm font-bold hover:bg-brand-700 transition">
+                            عرض جميع المنتجات
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function createProductCardHTML(product) {
+            const fallbackImg = `https://placehold.co/600x600/e2e8f0/1e293b?text=${encodeURIComponent(product.name)}`;
+            
+            return `
+                <article class="product-card snap-item shrink-0 w-64 sm:w-72 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 sm:h-56 bg-slate-100 overflow-hidden cursor-pointer" onclick="openProductModal('${product.id}')">
+                            <img src="${product.image}" 
+                                 alt="${product.name}" 
+                                 onerror="this.onerror=null; this.src='${fallbackImg}';"
+                                 class="product-img w-full h-full object-cover transition-transform duration-500">
+                            
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-bold">
+                                ${product.badge}
+                            </span>
+
+                            <button type="button" onclick="event.stopPropagation(); openProductModal('${product.id}')" 
+                                class="absolute bottom-3 left-3 w-9 h-9 rounded-full bg-white/90 text-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center shadow-md opacity-90 sm:opacity-0 group-hover:opacity-100 transition-all"
+                                title="معاينة التفاصيل">
+                                <i class="fa-solid fa-eye text-sm"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-4">
+                            <h4 onclick="openProductModal('${product.id}')" class="font-bold text-slate-900 text-base line-clamp-1 cursor-pointer hover:text-brand-600 transition">
+                                ${product.name}
+                            </h4>
+                            <p class="text-xs text-slate-500 line-clamp-1 mt-1">${product.desc}</p>
+                            
+                            <div class="flex items-center gap-1.5 mt-3">
+                                <span class="text-[11px] text-slate-400 ml-1">الألوان:</span>
+                                ${product.colors.map(color => `
+                                    <span class="w-4 h-4 rounded-full border border-slate-300 shadow-sm" style="background-color: ${color};"></span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-slate-100">
+                        <div>
+                            <span class="text-lg font-extrabold text-slate-900">${product.price}</span>
+                            <span class="text-xs font-bold text-brand-600">ر.س</span>
+                        </div>
+                        <button type="button" onclick="quickAddToCart('${product.id}')" 
+                            class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white font-bold text-xs flex items-center gap-1.5 transition-colors">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>أضف للسلة</span>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function scrollRow(rowId, distance) {
+            const row = document.getElementById(rowId);
+            if (row) {
+                row.scrollBy({ left: distance, behavior: 'smooth' });
+            }
+        }
+
+        function filterCategory(catId, btnElement) {
+            activeCategory = catId;
+            
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            if (btnElement) {
+                btnElement.classList.remove('bg-slate-100', 'text-slate-700');
+                btnElement.classList.add('bg-brand-600', 'text-white');
+            }
+
+            renderCatalog();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderCatalog();
+        });
+
+        function resetFilters() {
+            searchQuery = '';
+            activeCategory = 'all';
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.cat-tab').forEach((btn, idx) => {
+                if (idx === 0) {
+                    btn.classList.add('bg-brand-600', 'text-white');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                } else {
+                    btn.classList.remove('bg-brand-600', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                }
+            });
+            renderCatalog();
+        }
+
+        let selectedModalSize = '';
+
+        function findProductById(id) {
+            for (const cat of categoriesData) {
+                const found = cat.products.find(p => p.id === id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function openProductModal(productId) {
+            const product = findProductById(productId);
+            if (!product) return;
+
+            selectedModalSize = product.sizes[0];
+            document.getElementById('modalImg').src = product.image;
+            document.getElementById('modalBadge').textContent = product.badge;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPrice').textContent = `${product.price} ر.س`;
+            document.getElementById('modalDesc').textContent = product.desc;
+
+            const sizesContainer = document.getElementById('modalSizes');
+            sizesContainer.innerHTML = product.sizes.map((size, index) => `
+                <button type="button" onclick="selectSize(this, '${size}')" 
+                    class="size-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border transition ${index === 0 ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'}">
+                    ${size}
+                </button>
+            `).join('');
+
+            const addBtn = document.getElementById('modalAddBtn');
+            addBtn.onclick = () => {
+                addToCart(product, selectedModalSize);
+                closeModal();
+            };
+
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function selectSize(btnEl, size) {
+            selectedModalSize = size;
+            document.querySelectorAll('.size-btn').forEach(b => {
+                b.classList.remove('bg-slate-900', 'text-white', 'border-slate-900');
+                b.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+            });
+            btnEl.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+            btnEl.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function quickAddToCart(productId) {
+            const product = findProductById(productId);
+            if (product) {
+                addToCart(product, product.sizes[0]);
+            }
+        }
+
+        function addToCart(product, size) {
+            const existingIndex = cart.findIndex(item => item.id === product.id && item.size === size);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    qty: 1
+                });
+            }
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        }
+
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const totalCountEl = document.getElementById('cartTotalCount');
+            const totalPriceEl = document.getElementById('cartTotalPrice');
+            const container = document.getElementById('cartItemsContainer');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            totalCountEl.textContent = totalQty;
+            totalPriceEl.textContent = `${totalPrice} ر.س`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-slate-400 py-10">
+                        <i class="fa-solid fa-basket-shopping text-5xl mb-3 text-slate-200"></i>
+                        <p class="font-bold text-slate-600">سلة المشتريات فارغة حالياً</p>
+                        <p class="text-xs mt-1">تصفح الأقسام وأضف ما يعجبك من أحذية وكروكسات</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-slate-100 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-bold text-slate-900 truncate">${item.name}</h4>
+                        <p class="text-xs text-slate-500">المقاس: <span class="font-bold text-slate-700">${item.size}</span></p>
+                        <p class="text-sm font-extrabold text-brand-600 mt-0.5">${item.price * item.qty} ر.س</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl p-1">
+                        <button type="button" onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white text-slate-700 hover:bg-brand-600 hover:text-white flex items-center justify-center text-xs font-bold shadow-sm transition">+</button>
+                        <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+                        <button type="button" onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white text-slate-700 hover:bg-red-500 hover:text-white flex items-center justify-center text-xs font-bold shadow-sm transition">-</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة! أضف منتجات أولاً');
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            toggleCart();
+            showToast('تم استلام طلبك بنجاح! شكراً لتسوقك معنا 🎉');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCatalog();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
